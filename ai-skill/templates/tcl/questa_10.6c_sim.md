@@ -38,6 +38,17 @@ set uvm_test    {{BASETEST}}
 set randseed    0
 set onfinish    stop
 
+# vendor pmi source library searched for modules the RTL leaves undefined;
+# empty disables the search
+#   diamond: D:/lscc/diamond/3.11_x64/cae_library/simulation/verilog/pmi
+#   radiant: D:/lscc/radiant/3.2/ip/pmi0
+set pmi_lib     ""
+if {$pmi_lib eq ""} {
+    set pmi_args {}
+} else {
+    set pmi_args [list +libext+.v -y $pmi_lib]
+}
+
 # UVM-1.2 file path
 set questa_home {{TAB_5}}
 set uvm_lib_dir $questa_home/uvm-1.2
@@ -80,6 +91,7 @@ vmap work ./work
 
 vlog -work work\
     +cover=bcefst\
+    {*}$pmi_args\
     -f src_filelist.txt
 
 vlog -work work\

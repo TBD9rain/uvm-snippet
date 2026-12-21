@@ -98,6 +98,11 @@ uvm-snippet/
 which ran on Windows only, could not validate its options, and returned the simulator's exit status
 rather than the UVM result.
 
+Every simulation flow can search a **vendor source library** for modules the RTL leaves undefined,
+such as the Lattice PMI library shipped with Diamond and Radiant. It is off by default: set
+`pmi_lib` in the `tcl` scripts, or `DEFAULT_PMI_LIB` (or `--pmi-lib`) in `sim.py`, and the compile
+gains `+libext+.v -y <dir>`.
+
 ## Component Naming Convention
 
 The component snippets and the `package` snippet share one short-name convention,
