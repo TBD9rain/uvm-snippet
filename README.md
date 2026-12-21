@@ -25,9 +25,8 @@ semantics. See [AI-friendly templates](#ai-friendly-templates-ai-skill) below.
 - **General SystemVerilog helpers** — class/interface skeletons, `rand`/`randc`
   variables, `mailbox`, `fork`/`for`/`assert`, `function`/`task`, functional
   coverage (`covergroup`/`coverpoint`/`cross`/`bins`) and `bind`.
-- **Simulation flow** — QuestaSim UVM simulation and report `tcl` scripts and a
-  QuestaSim 2026.2 Makefile (Windows) with a Lattice PMI (Diamond/Radiant)
-  source-library hook for compiling PMI-based designs.
+- **Simulation flow** — a QuestaSim 2026.2 UVM simulation script in Python, plus
+  QuestaSim UVM simulation and report `tcl` scripts.
 
 ## Requirements
 
@@ -47,10 +46,9 @@ let g:UltiSnipsSnippetDirectories = ['UltiSnips', 'path/to/uvm-snippet/ultisnips
 ```
 
 The UltiSnips sources live under `ultisnips/`, grouped by filetype directory
-(`systemverilog/`, `tcl/`) plus the top-level Makefile snippets
-(`make.snippets`), matching UltiSnips' per-filetype loading. The SystemVerilog
-snippets `extends verilog`, so any Verilog snippets in your setup remain
-available.
+(`systemverilog/`, `tcl/`, `python/`), matching UltiSnips' per-filetype loading.
+The SystemVerilog snippets `extends verilog`, so any Verilog snippets in your
+setup remain available.
 
 ## Repository Structure
 
@@ -59,7 +57,7 @@ uvm-snippet/
 ├── ultisnips/                  UltiSnips sources (Vim)
 │   ├── systemverilog/          SystemVerilog / UVM snippets (one file per component)
 │   ├── tcl/                    QuestaSim simulation & report script snippets
-│   └── make.snippets           QuestaSim UVM simulation Makefile
+│   └── python/                 QuestaSim UVM simulation script (sim.py)
 └── ai-skill/                   AI-friendly, generated form of the same library
     ├── script/                 convert_ultisnips.py (UltiSnips → Markdown converter)
     └── templates/              generated Markdown templates + manifest.json
@@ -87,14 +85,23 @@ uvm-snippet/
 | `test.snippets`        | `Test`                             | UVM test, extendable base test, and scoreboard-verification test |
 | `testbench.snippets`   | `testbench`                        | Top-level UVM testbench module |
 
-### Simulation snippets (`tcl/`, `make.snippets`)
+### Simulation snippets (`tcl/`, `python/`)
 
 | File                          | Trigger      | Provides |
 | ----------------------------- | ------------ | -------- |
 | `tcl/questa_2024.2_sim.snippets` | `simulate` | QuestaSim 2024.2.1 UVM simulation script |
 | `tcl/questa_10.6c_sim.snippets`  | `simulate` | QuestaSim 10.6c UVM simulation script |
 | `tcl/questa_rpt.snippets`        | `report`   | QuestaSim UVM report script |
-| `make.snippets`                  | `makefile` | QuestaSim 2026.2 UVM simulation Makefile (Windows), with a Lattice PMI (Diamond/Radiant) source-library hook |
+| `python/sim.snippets`            | `sim`      | QuestaSim 2026.2 UVM simulation script (Windows and Linux) |
+
+`python/sim.snippets` is the build flow this library generates; it replaced an equivalent Makefile,
+which ran on Windows only, could not validate its options, and returned the simulator's exit status
+rather than the UVM result.
+
+Every simulation flow can search a **vendor source library** for modules the RTL leaves undefined,
+such as the Lattice PMI library shipped with Diamond and Radiant. It is off by default: set
+`pmi_lib` in the `tcl` scripts, or `DEFAULT_PMI_LIB` (or `--pmi-lib`) in `sim.py`, and the compile
+gains `+libext+.v -y <dir>`.
 
 ## Component Naming Convention
 
@@ -146,7 +153,7 @@ ai-skill/
     ├── manifest.json          index of every generated template
     ├── systemverilog/*.md     one file per SystemVerilog snippet block
     ├── tcl/*.md               QuestaSim TCL flow templates
-    └── make/*.md              Makefile template
+    └── python/*.md            QuestaSim simulation script template
 ```
 
 Key points:

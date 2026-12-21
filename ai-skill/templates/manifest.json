@@ -1,14 +1,16 @@
 [
   {
-    "id": "make",
-    "file": "make/make.md",
+    "id": "sim",
+    "file": "python/sim.md",
     "triggers": [
-      "makefile"
+      "sim"
     ],
-    "description": "Makefile for Questa Sim 2026.2 Verification on Windows",
-    "category": "make",
+    "description": "Python Simulation Script for Questa Sim 2026.2",
+    "category": "python",
     "placeholders": [
-      "TB_NAME"
+      "TB_NAME",
+      "BASETEST",
+      "TAB_3"
     ]
   },
   {
