@@ -12,6 +12,20 @@
     ]
   },
   {
+    "id": "sim",
+    "file": "python/sim.md",
+    "triggers": [
+      "sim"
+    ],
+    "description": "Python Simulation Script for Questa Sim 2026.2",
+    "category": "python",
+    "placeholders": [
+      "TB_NAME",
+      "BASETEST",
+      "TAB_3"
+    ]
+  },
+  {
     "id": "agent",
     "file": "systemverilog/agent.md",
     "triggers": [

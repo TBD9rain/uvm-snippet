@@ -42,11 +42,12 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent  # third_party/uvm-snippet
 SNIPPETS_DIR = REPO_ROOT / "ultisnips"
 OUT_DIR = REPO_ROOT / "ai-skill" / "templates"
-GENERATED_SUBDIRS = ("systemverilog", "tcl", "make")
+GENERATED_SUBDIRS = ("systemverilog", "tcl", "make", "python")
 
 # Fenced-code language per category (category is the top-level folder within
 # the ultisnips/ source tree, or "make" for the top-level make.snippets file).
-FENCE_LANG = {"systemverilog": "systemverilog", "tcl": "tcl", "make": "makefile"}
+FENCE_LANG = {"systemverilog": "systemverilog", "tcl": "tcl", "make": "makefile",
+              "python": "python"}
 
 
 class Unhandled(Exception):

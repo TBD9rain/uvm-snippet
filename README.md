@@ -58,6 +58,7 @@ uvm-snippet/
 ├── ultisnips/                  UltiSnips sources (Vim)
 │   ├── systemverilog/          SystemVerilog / UVM snippets (one file per component)
 │   ├── tcl/                    QuestaSim simulation & report script snippets
+│   ├── python/                 QuestaSim UVM simulation script (sim.py)
 │   └── make.snippets           QuestaSim UVM simulation Makefile
 └── ai-skill/                   AI-friendly, generated form of the same library
     ├── script/                 convert_ultisnips.py (UltiSnips → Markdown converter)
@@ -86,14 +87,20 @@ uvm-snippet/
 | `test.snippets`        | `Test`                             | UVM test, extendable base test, and scoreboard-verification test |
 | `testbench.snippets`   | `testbench`                        | Top-level UVM testbench module |
 
-### Simulation snippets (`tcl/`, `make.snippets`)
+### Simulation snippets (`tcl/`, `python/`, `make.snippets`)
 
 | File                          | Trigger      | Provides |
 | ----------------------------- | ------------ | -------- |
 | `tcl/questa_2024.2_sim.snippets` | `simulate` | QuestaSim 2024.2.1 UVM simulation script |
 | `tcl/questa_10.6c_sim.snippets`  | `simulate` | QuestaSim 10.6c UVM simulation script |
 | `tcl/questa_rpt.snippets`        | `report`   | QuestaSim UVM report script |
+| `python/sim.snippets`            | `sim`      | QuestaSim 2026.2 UVM simulation script (Windows and Linux) |
 | `make.snippets`                  | `makefile` | QuestaSim 2026.2 UVM simulation Makefile (Windows) |
+
+`python/sim.snippets` and `make.snippets` drive the same QuestaSim flow and write the same
+`reload.do`. The Python script is the one to prefer: it runs on Linux as well, validates its options,
+and its exit code reflects the UVM report rather than the simulator's own status. The Makefile is kept
+for projects whose CI already calls `make`.
 
 ## Component Naming Convention
 
