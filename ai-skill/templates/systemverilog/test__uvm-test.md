@@ -63,8 +63,7 @@ class {{TEST}} extends uvm_test;
 
         env = {{ENV}}{{PARAMS_7}}::type_id::create("env", this);
 
-        //  global timeout watchdog; 0 disables the timeout (runs until objections drop)
-        uvm_root::get().set_timeout(0);
+        //  the global timeout comes from the simulation script (sim.py --uvm-timeout)
         //  simulation exit due to too many errors
         //  UVM 1.1d uses `get_server()`, UVM 1.1 uses `get()`
         uvm_report_server::get_server().set_max_quit_count(20);

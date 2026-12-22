@@ -82,7 +82,7 @@ uvm-snippet/
 | `coverage.snippets`    | `Cov` / `CoverageCollector`        | UVM coverage collector |
 | `config.snippets`      | `Cfg` / `Config`                   | UVM configuration object |
 | `environment.snippets` | `Env` / `Environment`              | UVM environment and integrated environment |
-| `test.snippets`        | `Test`                             | UVM test, extendable base test, and scoreboard-verification test |
+| `test.snippets`        | `Test`                             | UVM test, extendable base test, scoreboard-verification test, and bring-up smoke test |
 | `testbench.snippets`   | `testbench`                        | Top-level UVM testbench module |
 
 ### Simulation snippets (`tcl/`, `python/`)

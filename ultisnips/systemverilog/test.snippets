@@ -37,8 +37,7 @@ class ${1:Test} extends uvm_test;
 
 		env = $6$7::type_id::create("env", this);
 
-		//  global timeout watchdog; 0 disables the timeout (runs until objections drop)
-		uvm_root::get().set_timeout(0);
+		//  the global timeout comes from the simulation script (sim.py --uvm-timeout)
 		//  simulation exit due to too many errors
 		//  UVM 1.1d uses \`get_server()\`, UVM 1.1 uses \`get()\`
 		uvm_report_server::get_server().set_max_quit_count(20);
@@ -162,6 +161,27 @@ class ${1:Test} extends ${2:BaseTest};
 			$write("==========================\n");
 			$write("\n");
 		end
+	endfunction
+endclass
+endsnippet
+
+snippet "Test" "UVM Smoke Test" rb
+class ${1:SmokeTest} extends ${2:BaseTest};
+
+	\`uvm_component_utils($1)
+
+	function new(string name="$1", uvm_component parent=null);
+		super.new(name, parent);
+	endfunction
+
+	virtual function void build_phase(uvm_phase phase);
+		super.build_phase(phase);
+
+		//  bring-up only: the envs read these while they are built, after this point,
+		//  and the monitors' non-empty checks keep the pass from being vacuous
+		${3:cfg}.scb_en = 0;
+		$3.cov_en = 0;
+		$3.fault_inject_en = 0;
 	endfunction
 endclass
 endsnippet

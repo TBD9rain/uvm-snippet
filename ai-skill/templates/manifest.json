@@ -942,6 +942,20 @@
     ]
   },
   {
+    "id": "test__uvm-smoke-test",
+    "file": "systemverilog/test__uvm-smoke-test.md",
+    "triggers": [
+      "Test"
+    ],
+    "description": "UVM Smoke Test",
+    "category": "systemverilog",
+    "placeholders": [
+      "SMOKETEST",
+      "BASETEST",
+      "CFG"
+    ]
+  },
+  {
     "id": "test__uvm-test",
     "file": "systemverilog/test__uvm-test.md",
     "triggers": [

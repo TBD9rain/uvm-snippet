@@ -32,6 +32,9 @@ class ${1:Scoreboard}${2: #(
 
 	int unsigned ref_latency = 0;
 
+	//  transactions compared by value_check
+	int unsigned cmp_cnt = 0;
+
 	function new(string name="$1", uvm_component parent=null);
 		super.new(name, parent);
 	endfunction
@@ -87,6 +90,7 @@ class ${1:Scoreboard}${2: #(
 		bit txn_equal;
 
 		txn_equal = exp_otxn.compare(obs_otxn);
+		cmp_cnt++;
 		if (txn_equal) begin
 			\`uvm_info("$1", "expected output and actual output match.", UVM_MEDIUM)
 		end
@@ -115,6 +119,14 @@ class ${1:Scoreboard}${2: #(
 			\`uvm_error("$1", "DUT latency is not as expected.")
 			\`uvm_info("$1", $sformatf("expected latency is %0d clocks.", ref_latency), UVM_NONE)
 			\`uvm_info("$1", $sformatf("actual latency is %0d clocks.", dut_latency), UVM_NONE)
+		end
+	endfunction
+
+	//  a scoreboard that compared nothing has checked nothing
+	function void check_phase(uvm_phase phase);
+		super.check_phase(phase);
+		if (cmp_cnt == 0) begin
+			\`uvm_error("$1", "no transaction compared during the test.")
 		end
 	endfunction
 endclass
